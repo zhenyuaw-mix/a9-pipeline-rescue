@@ -153,6 +153,8 @@ jobs:
   release:
     name: Release
     needs: deploy-prod
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
