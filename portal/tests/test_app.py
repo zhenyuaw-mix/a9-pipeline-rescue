@@ -21,6 +21,12 @@ def test_healthz_is_ok():
     assert r.get_json()["status"] == "ok"
 
 
+def test_health_is_ok():
+    r = client().get("/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "ok"
+
+
 def test_home_requires_login():
     r = client().get("/")
     assert r.status_code == 302 and "/login" in r.headers["Location"]
