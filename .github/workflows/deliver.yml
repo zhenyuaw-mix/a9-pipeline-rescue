@@ -128,7 +128,7 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: prod
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: google-github-actions/auth@v2
